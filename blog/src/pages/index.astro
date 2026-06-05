@@ -1,0 +1,69 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <style>
+      main { width: 960px; max-width: calc(100% - 2em); margin: auto; padding: 3em 1em; }
+      .hero { text-align: center; padding: 4em 1em 2em; }
+      .hero h1 { font-size: 2.5em; margin: 0 0 0.5em; line-height: 1.2; }
+      .hero p { font-size: 1.25em; color: rgb(var(--gray)); max-width: 640px; margin: 0 auto 2em; }
+      .hero .cta { display: inline-block; padding: 1em 2.5em; background: #1a1a1a; color: white; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.1em; }
+      .hero .cta:hover { background: #333; }
+      .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2em; margin: 3em 0; text-align: center; }
+      .proof strong { display: block; font-size: 2em; color: #1a1a1a; }
+      section { margin: 4em 0; }
+      section h2 { font-size: 1.75em; margin-bottom: 1em; }
+      .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; }
+      .post-card { padding: 1.5em; border: 1px solid rgb(var(--gray-light)); border-radius: 12px; transition: box-shadow 0.2s; }
+      .post-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+      .post-card h3 { margin: 0 0 0.5em; }
+      .post-card h3 a { color: #1a1a1a; text-decoration: none; }
+      .post-card h3 a:hover { color: rgb(var(--accent)); }
+      .post-card p { margin: 0 0 1em; color: rgb(var(--gray)); }
+      .post-card .date { font-size: 0.85em; color: rgb(var(--gray)); }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <section class="hero">
+        <h1>AI Consulting That Saves Small Businesses $50K+/Year</h1>
+        <p>We install AI employees into your business in 7 days. If we don't save you $50K/year in payroll, you don't pay.</p>
+        <a class="cta" href="/apply">Get Your Free AI Savings Audit</a>
+      </section>
+
+      <section class="proof">
+        <div><strong>$8M+</strong>Annual revenue run on AI in our own companies</div>
+        <div><strong>40+</strong>Small businesses deployed across every industry</div>
+        <div><strong>$50K/yr</strong>Minimum payroll savings, guaranteed</div>
+        <div><strong>7 days</strong>From audit to first AI employee live</div>
+      </section>
+
+      <section>
+        <h2>Latest from the Blog</h2>
+        <div class="posts">
+          {posts.map((post) => (
+            <article class="post-card">
+              <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <div class="date">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# robots.txt — allow all by default; block draft/admin if added later
+User-agent: *
+Allow: /
+
+# Optimization hints for AI crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://ai-consulting.example.com/sitemap-index.xml

@@ -1,0 +1,34 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="About — AI Consulting for Small Business"
+      description="We install AI employees into small businesses with a $50K/year payroll savings guarantee. Built and used by operators running 8-figure companies on AI."
+    />
+    <style>
+      main { max-width: 720px; margin: auto; padding: 3em 1em; line-height: 1.7; }
+      h1 { font-size: 2em; }
+      h2 { margin-top: 2em; }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>About</h1>
+      <p>We run multiple seven and eight-figure businesses on AI. Then we install the same systems into other small businesses.</p>
+      <h2>What we do</h2>
+      <p>We audit your operations, identify which tasks AI can replace, build and deploy custom AI employees in your tools, and train an in-house specialist on your team so you're never locked into an agency. Our guarantee: $50K/year in payroll savings or you don't pay.</p>
+      <h2>Why us</h2>
+      <p>Most AI consultants are either developers who can build but don't run businesses, or course creators who teach theory but don't deploy. We run our own companies on the same AI we install — and we have receipts.</p>
+      <h2>Get in touch</h2>
+      <p><a href=\"/apply\">Apply for a free AI savings audit</a> and we'll send you a custom report.</p>
+    </main>
+    <Footer />
+  </body>
+</html>

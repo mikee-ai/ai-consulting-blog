@@ -1,0 +1,39 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="Apply for a Free AI Savings Audit"
+      description="Apply for a free AI savings audit. We'll show you exactly which roles AI can replace in your business and how much you'll save in year one. Guarantee included."
+    />
+    <style>
+      main { max-width: 720px; margin: auto; padding: 3em 1em; }
+      h1 { font-size: 2em; }
+      ul { padding-left: 1.5em; }
+      .placeholder { padding: 2em; border: 2px dashed #ccc; text-align: center; border-radius: 12px; margin-top: 2em; }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>Get Your Free AI Savings Audit</h1>
+      <p>We'll review your operations and send you a custom report showing exactly what AI can replace in your business and how much you'll save in year one.</p>
+      <p><strong>What you get:</strong></p>
+      <ul>
+        <li>An audit of every role and task in your business</li>
+        <li>A dollar-figure savings projection</li>
+        <li>A specific deployment plan for the first 3-5 AI employees</li>
+        <li>Our $50K/year payroll savings guarantee (you don't pay if we miss it)</li>
+      </ul>
+      <div class="placeholder">
+        <p>[ Apply form goes here — embed Typeform, Calendly, or your CRM intake form ]</p>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
